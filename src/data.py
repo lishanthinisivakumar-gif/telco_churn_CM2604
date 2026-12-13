@@ -16,6 +16,7 @@ def load_data(path=DATA):
     df = pd.read_csv(path).drop_duplicates()
     # TotalCharges is read as text because new customers have a blank value
     df["TotalCharges"] = pd.to_numeric(df["TotalCharges"], errors="coerce")
+    # New customer have not been billed yet, so a blank total means 0
     df.loc[df["tenure"] == 0, "TotalCharges"] = df["TotalCharges"].fillna(0)
     df["SeniorCitizen"] = df["SeniorCitizen"].map({0: "No", 1: "Yes"})
     df["Churn"] = df["Churn"].map({"No": 0, "Yes": 1})
